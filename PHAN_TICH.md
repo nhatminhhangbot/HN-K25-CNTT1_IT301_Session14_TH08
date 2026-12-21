@@ -2,14 +2,14 @@
 
 ## 1. Input / Output
 
-| Chức năng          | Dữ liệu nhập (kiểu)                                 | Kết quả in ra khi hợp lệ                         | Thông báo trong các bẫy                                                                                                |
-| ------------------ | --------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 1. Tra tồn theo mã | Mã SKU (`str`, chuẩn hóa in hoa sau `strip()`)      | `<SKU>: tồn <số lượng>`                          | Bẫy 2 (chưa nhập): `Lỗi: Không có mã <SKU>`; Bẫy 1 (tồn 0): vẫn in `<SKU>: tồn 0`                                      |
-| 2. Nhập kho        | Dòng hàng `SKU xSỐ` (`str`)                         | `Đã nhập <qty> <SKU>. Tồn: <tồn_mới>`            | Bẫy 5 (sai định dạng / số lượng ngoài 1..10000): `Lỗi: Dòng hàng sai dạng: <dòng>`; Bẫy 2: tạo mã mới                  |
-| 3. Xuất kho        | Dòng hàng `SKU xSỐ` (`str`)                         | `Đã xuất <qty> <SKU>. Tồn: <tồn_còn>`            | Bẫy 5: `Lỗi: Dòng hàng sai dạng: <dòng>`; Bẫy 2: `Lỗi: Không có mã <SKU>`; Bẫy 1: `Lỗi: Không đủ hàng <SKU> (còn <k>)` |
-| 4. Chọn giải pháp  | Lựa chọn menu phụ `1` hoặc `2` (`str`)              | `Đang dùng giải pháp <1                          | 2>, giữ <m> mã.`                                                                                                       | Bẫy 3 & 5 (menu phụ sai): giữ nguyên sổ tồn, in `Lựa chọn không hợp lệ.` |
-| 5. Đo so sánh      | Không nhập thêm (dùng `SIZES = (2000, 4000, 8000)`) | Bảng `n \| giải pháp 1 (ms) \| giải pháp 2 (ms)` | Không dừng vì lỗi; Bẫy 4 kiểm tra `workload(StockV2, 100000)` <= 3s                                                    |
-| 6. Thoát           | `6` (`str`)                                         | `Sổ tồn có <m> mã. Tạm biệt!`                    | Bẫy 5 (menu chính sai): `Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.`                                          |
+| Chức năng | Dữ liệu nhập (kiểu) | Kết quả in ra khi hợp lệ | Thông báo trong các bẫy |
+|---|---|---|---|
+| 1. Tra tồn theo mã | Mã SKU (`str`, chuẩn hóa in hoa sau `strip()`) | `<SKU>: tồn <số lượng>` | Bẫy 2 (chưa nhập): `Lỗi: Không có mã <SKU>`; Bẫy 1 (tồn 0): vẫn in `<SKU>: tồn 0` |
+| 2. Nhập kho | Dòng hàng `SKU xSỐ` (`str`) | `Đã nhập <qty> <SKU>. Tồn: <tồn_mới>` | Bẫy 5 (sai định dạng / số lượng ngoài 1..10000): `Lỗi: Dòng hàng sai dạng: <dòng>`; Bẫy 2: tạo mã mới |
+| 3. Xuất kho | Dòng hàng `SKU xSỐ` (`str`) | `Đã xuất <qty> <SKU>. Tồn: <tồn_còn>` | Bẫy 5: `Lỗi: Dòng hàng sai dạng: <dòng>`; Bẫy 2: `Lỗi: Không có mã <SKU>`; Bẫy 1: `Lỗi: Không đủ hàng <SKU> (còn <k>)` |
+| 4. Chọn giải pháp | Lựa chọn menu phụ `1` hoặc `2` (`str`) | `Đang dùng giải pháp <1\|2>, giữ <m> mã.` | Bẫy 3 & 5 (menu phụ sai): giữ nguyên sổ tồn, in `Lựa chọn không hợp lệ.` |
+| 5. Đo so sánh | Không nhập thêm (dùng `SIZES = (2000, 4000, 8000)`) | Bảng `n \| giải pháp 1 (ms) \| giải pháp 2 (ms)` | Không dừng vì lỗi; Bẫy 4 kiểm tra `workload(StockV2, 100000)` <= 3s |
+| 6. Thoát | `6` (`str`) | `Sổ tồn có <m> mã. Tạm biệt!` | Bẫy 5 (menu chính sai): `Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.` |
 
 ## 2. Luồng chương trình
 
